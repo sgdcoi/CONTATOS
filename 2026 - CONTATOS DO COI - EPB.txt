@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COI - Contatos</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+    padding-bottom: 70px; /* Espaço para o rodapé fixo */
+}
+
+/* CONTAINER DO CABEÇALHO (Centralizado) */
+.header-container {
+    background: #1e3a8a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0;
+    text-align: center;
+}
+
+.search {
+    width: 100%;
+    max-width: 400px;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #374151;
+    background: #1f2937;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+    text-align: center; /* Centraliza o texto digitado na pesquisa */
+}
+
+input:focus {
+    outline: 2px solid #3b82f6;
+}
+
+/* SEÇÃO CENTRALIZADA */
+.section {
+    margin: 20px auto;
+    max-width: 1200px;
+    padding: 0 10px;
+}
+
+.section h2 {
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* GRID RESPONSIVO CENTRALIZADO */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    justify-content: center; /* Centraliza os cards na linha */
+}
+
+/* CARD */
+.card {
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    background: #1f2937;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 80px;
+}
+
+.card h3 {
+    font-size: 13px;
+    margin: 0 0 5px 0;
+}
+
+.descricao {
+    font-size: 11px;
+    color: #cbd5f5;
+    margin-bottom: 8px;
+}
+
+/* TELEFONE */
+.numero {
+    font-size: 14px;
+    font-weight: bold;
+    color: #22c55e;
+    cursor: pointer;
+    background: #14532d;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.numero:hover {
+    background: #16a34a;
+}
+
+/* CORES */
+.cos h2 { background: #65a30d; }
+.leste h2 { background: #16a34a; }
+.centro h2 { background: #0284c7; }
+.oeste h2 { background: #1d4ed8; }
+.gestao h2 { background: #d97706; }
+
+/* RODAPÉ FIXO */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #111827;
+    font-size: 12px;
+    color: #9ca3af;
+    border-top: 1px solid #1f2937;
+    z-index: 10;
+    padding: 10px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+footer span {
+    color: #3b82f6;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+footer span:hover {
+    color: #d97706;
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+.btn-topo {
+    position: absolute;
+    right: 20px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-topo:hover {
+    background: #3b82f6;
+}
+
+/* RESPONSIVIDADE PARA TELAS MENORES */
+@media (max-width: 480px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .btn-topo {
+        position: static;
+    }
+    body {
+        padding-bottom: 90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO UNIFICADO E CENTRALIZADO -->
+<div class="header-container">
+    <h1>CONTATOS DO COI - EPB</h1>
+    <div class="search">
+        <input type="text" id="busca" placeholder="Pesquisar setor, máquina ou ramal..." onkeyup="filtrar()">
+    </div>
+</div>
+
+<div id="container"></div>
+
+<footer>
+    <div class="footer-content">
+        <div>Desenvolvido por <span>Eduardo Garcia</span> &copy; 2026</div>
+        <button class="btn-topo" onclick="voltarAoTopo()">▲ Voltar ao Topo</button>
+    </div>
+</footer>
+
+<script>
+const dados = {
+COS: [
+    {p:"COS", b:"EPB JPA RLE 4858-D", n:"21067661"},
+    {p:"COS", b:"EPB JPA RLE 4941-D", n:"21067614"},
+    {p:"SUPERVISÃO - COS ", b:"SUPERVISÃO", n:"21067132"},
+    {p:"COS", b:"EPB JPA RLE 4946-D", n:"21067603"},
+    {p:"LESTE", b:"EPB JPA RLE 4947-D", n:"21067393"}
+],
+LESTE: [
+    {p:"LESTE LESTE RURAL", b:"EPB JPA RLE 4943-D", n:"35657805"},
+    {p:"LESTE LESTE RURAL", b:"EPB JPA RLE 4787-D", n:"35657809"},
+    {p:"LESTE CBD/STR", b:"EPB JPA RLE 4235-D", n:"35657811"},
+    {p:"LESTE JPS/CPX", b:"EPB JPA RLE 4250-D", n:"35657802"},
+    {p:"SUPERVISÃO - LESTE ", b:"EPB JPA RLE 4224-D", n:"21067659"},
+    {p:"LESTE FACILITADOR", b:"EPB JPA RLE 4752-D", n:"21067640"},
+    {p:"LESTE APOIO SUPERVISÃO", b:"EPB JPA RLE 4942-D", n:"21067380"}
+],
+CENTRO: [
+    {p:"CENTRO MONTEIRO", b:"EPB JPA RLE 4944-D", n:"21067353"},
+    {p:"CENTRO SOLÂNEA", b:"EPB JPA RLE 4951-D", n:"21067288"},
+    {p:"CENTRO APOIO", b:"EPB JPA RLE 4923-D", n:"21067283"},
+    {p:"CENTRO EBO", b:"EPB JPA RLE 4236-D", n:"21067235"},
+    {p:"CENTRO APOIO", b:"EPB JPA RLE 4213-D", n:"21067282"},
+    {p:"CENTRO GUARABIRA", b:"EPB JPA RLE 4954-D", n:"21067394"},
+    {p:"SUPERVISÃO - CENTRO ", b:"EPB JPA RLE 4948-D", n:"21067396"}
+],
+OESTE: [
+    {p:"OESTE:", b:"EPB JPA RLE 4949-D", n:"21067156"},
+    {p:"OESTE:", b:"EPB JPA RLE 4922-D", n:"21067248"},
+    {p:"OESTE:", b:"EPB JPA RLE 4921-D", n:"21067354"},
+    {p:"OESTE:", b:"EPB JPA RLE 4952-D", n:"35657801"},
+    {p:"OESTE:", b:"EPB JPA RLE 4920-D", n:"21067634"},
+    {p:"OESTE:", b:"EPB JPA RLE 4924-D", n:"21067383"},
+    {p:"OESTE:", b:"EPB JPA RLE 4950-D", n:"21067284"}
+],
+GESTAO: [
+    {p:"GESTAO", b:"Engenheiro", n:"21067194"},
+    {p:"GESTAO", b:"Coordenador", n:"21067104"},
+    {p:"SUPERVISÃO - OESTE ", b:"SUPERVISÃO", n:"21067698"},
+    {p:"APOIO COMERCIAL", b:"APOIO", n:"35657803"},
+    {p:"APOIO COMERCIAL", b:"ANALISTA COI", n:"21067142"},
+    {p:"APOIO COMERCIAL", b:"Assistente", n:"21067281"},
+    {p:"APOIO COMERCIAL", b:"Fábia", n:"21067286"}
+]
+};
+
+function carregar() {
+    const container = document.getElementById("container");
+    container.innerHTML = "";
+
+    for (let reg in dados) {
+        let html = `<div class="section ${reg.toLowerCase()}">
+        <h2>${reg}</h2>
+        <div class="grid">`;
+
+        dados[reg].forEach(item => {
+            html += `
+            <div class="card" data-text="${item.p} ${item.b} ${item.n}">
+                <h3>${item.p}</h3>
+                <div class="descricao">${item.b}</div>
+                <div class="numero" onclick="ligar('${item.n}')" title="Clique para ligar ou copiar">
+                    ${formatar(item.n)}
+                </div>
+            </div>`;
+        });
+
+        html += "</div></div>";
+        container.innerHTML += html;
+    }
+}
+
+function formatar(num) {
+    if(num.length === 8) {
+        return num.slice(0,4) + "-" + num.slice(4);
+    }
+    return num;
+}
+
+function ligar(num) {
+    window.location.href = "tel:" + num;
+    navigator.clipboard.writeText(num).then(() => {
+        console.log("Número copiado: " + num);
+    }).catch(err => {
+        console.error("Erro ao copiar: ", err);
+    });
+}
+
+function filtrar() {
+    let valor = document.getElementById("busca").value.toLowerCase();
+    let secoes = document.querySelectorAll(".section");
+
+    secoes.forEach(secao => {
+        let cards = secao.querySelectorAll(".card");
+        let cardsVisiveis = 0;
+
+        cards.forEach(card => {
+            let texto = card.dataset.text.toLowerCase();
+            if (texto.includes(valor)) {
+                card.style.display = "flex";
+                cardsVisiveis++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        if (cardsVisiveis > 0) {
+            secao.style.display = "block";
+        } else {
+            secao.style.display = "none";
+        }
+    });
+}
+
+function voltarAoTopo() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+document.addEventListener("DOMContentLoaded", carregar);
+</script>
+
+</body>
+</html>
